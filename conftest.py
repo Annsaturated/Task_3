@@ -10,6 +10,11 @@ from selenium.webdriver.support.ui import WebDriverWait
 from api.order_api import OrderAPI
 from pages.login_page import LoginPage
 from api.user_api import UserAPI
+from pages.main_page import MainPage
+from pages.account_page import AccountPage
+
+
+BASE_URL = "https://stellarburgers.education-services.ru/"
 
 def pytest_addoption(parser):
     parser.addoption("--browser", action="store", default="chrome",
@@ -32,7 +37,7 @@ def driver(request):
     else:
         raise ValueError(f"Unsupported browser: {browser}")
     
-    driver.get("https://stellarburgers.education-services.ru/")
+    driver.get(BASE_URL)
     yield driver
     driver.quit()
 
@@ -52,10 +57,20 @@ def logged_in_user(driver, test_user):
     login_page.open()
     login_page.login(test_user["email"], test_user["password"])
     # Ждём перехода на главную
-    WebDriverWait(driver, 10).until(EC.url_to_be("https://stellarburgers.education-services.ru/"))
+    WebDriverWait(driver, 10).until(EC.url_to_be(BASE_URL))
     return test_user
 
 @pytest.fixture(scope="function")
 def logged_in_user_with_order(driver, test_user, logged_in_user):
     order_data = OrderAPI.create_order_via_api(test_user["token"])
     return {**test_user, "order_number": order_data["order_number"]}
+
+@pytest.fixture
+def main_page(driver):
+    #Возвращает объект главной страницы (конструктор)
+    return MainPage(driver)
+
+@pytest.fixture
+def account_page(driver):
+    #Возвращает объект страницы личного кабинета
+    return AccountPage(driver)

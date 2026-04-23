@@ -25,7 +25,7 @@ class MainPageLocators:
     MODAL_POPUP = (By.XPATH, "//div[contains(@class, 'Modal_modal')]")
     MODAL_CLOSE_BUTTON = (By.XPATH, "//button[contains(@class, 'Modal_modal__close')]")
     BUN_COUNTER = (By.CSS_SELECTOR, "p[class*='counter_counter__num']")
-    ORDER_NUMBER_MODAL = (By.XPATH, "//div[contains(@class, 'Modal_modal__container')]//h2")
+    ORDER_NUMBER_MODAL = (By.XPATH, '//*[@id="root"]/div/section/div[1]/div/h2')
     ORDER_NUMBER_MODAL_ALT = (By.XPATH, "//div[contains(@class, 'Modal_modal__container')]//h2[2]")
     
 class OrderPageLocators:
@@ -39,4 +39,6 @@ class OrderPageLocators:
 class ResetPasswordPageLocators:
     PASSWORD_FIELD = (By.XPATH, "//fieldset[1]//input")
     SHOW_PASSWORD_ICON = (By.CSS_SELECTOR, ".input__icon")
-    PASSWORD_INPUT_ACTIVE = (By.XPATH, "//fieldset[1]//input")
+    PASSWORD_INPUT_ACTIVE = (By.XPATH, "//form//fieldset[1]/div/div")
+    FIELD_CONTAINER = (By.XPATH, "//fieldset[1]/div/div")
+
